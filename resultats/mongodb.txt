@@ -1,0 +1,134 @@
+
+--- Q1 : use myNewDB
+Base courante : myNewDB
+
+--- Q2 : createCollection
+
+--- Q3 : insertOne John
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b1558a4195a903e2ce79a1a')
+}
+
+--- Q4 : find() et liste des collections
+[
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1a'),
+    name: 'John',
+    age: 26,
+    skill: 'MongoDB'
+  }
+]
+[
+  'firstCollection'
+]
+
+--- Q5 : insertOne Peter avec _id = 19
+{
+  acknowledged: true,
+  insertedId: 19
+}
+
+--- Q6 : doublons
+Copies de 'Test' : 2
+Insertion refusée avec le même _id : E11000 duplicate key error collection: myNewDB.firstCollection index: _id_ dup key: { _id: 19 }
+
+--- Q7 : insertMany
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1558a4195a903e2ce79a1d'),
+    '1': ObjectId('6b1558a4195a903e2ce79a1e'),
+    '2': ObjectId('6b1558a4195a903e2ce79a1f')
+  }
+}
+
+--- Q8 : updateOne John -> Jane
+ObjectId de John : 6b1558a4195a903e2ce79a1a
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+--- Q9 : skill contient Java
+[
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1d'),
+    name: 'Edward',
+    age: 31,
+    skill: 'Java, MongoDB, Python',
+    country: 'USA'
+  },
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1f'),
+    name: 'Julia',
+    age: 25,
+    skill: 'Java, HBase, Python',
+    company: 'SaveTheWorld',
+    country: 'France'
+  }
+]
+
+--- Q10 : age < 26
+[
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1e'),
+    name: 'Mary',
+    age: 24,
+    skill: 'Python',
+    company: 'TheBigData',
+    country: 'Italy'
+  },
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1f'),
+    name: 'Julia',
+    age: 25,
+    skill: 'Java, HBase, Python',
+    company: 'SaveTheWorld',
+    country: 'France'
+  }
+]
+
+--- Q11 : Java ET age < 26
+[
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1f'),
+    name: 'Julia',
+    age: 25,
+    skill: 'Java, HBase, Python',
+    company: 'SaveTheWorld',
+    country: 'France'
+  }
+]
+[
+  {
+    _id: ObjectId('6b1558a4195a903e2ce79a1f'),
+    name: 'Julia',
+    age: 25,
+    skill: 'Java, HBase, Python',
+    company: 'SaveTheWorld',
+    country: 'France'
+  }
+]
+
+--- Q12 : deleteOne _id = 19
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+
+--- Q13 : deleteMany({})
+{
+  acknowledged: true,
+  deletedCount: 4
+}
+Documents restants : 0
+
+--- Q14 : drop
+Collection supprimée : true
+[]
+
+--- Q15 : quit

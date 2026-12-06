@@ -1,0 +1,55 @@
+# Lance les 4 bases NoSQL du TP avec une seule commande :
+#     docker compose up -d
+# Les noms des conteneurs sont ceux de l'énoncé (mongo-demo, cassandra, redis-demo, neo4j-demo).
+# Le dossier ./scripts est monté en lecture seule dans chaque conteneur sous /scripts,
+# ce qui permet d'exécuter les fichiers de commandes directement à l'intérieur.
+
+services:
+
+  # Base orientée documents (JSON)
+  mongo:
+    image: mongo:7.0
+    container_name: mongo-demo
+    environment:
+      # Remarque : l'énoncé utilise MONGO_ROOT_USERNAME / MONGO_ROOT_PASSWORD,
+      # mais l'image officielle ne lit que les variables MONGO_INITDB_ROOT_*.
+      # Avec les noms de l'énoncé, le compte administrateur n'est jamais créé.
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: LikeAndSubscribe
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./scripts:/scripts:ro
+
+  # Base orientée colonnes, distribuée (Apache)
+  cassandra:
+    image: cassandra:4.1
+    container_name: cassandra
+    hostname: cassandra
+    environment:
+      # On limite la mémoire Java pour que Cassandra tourne sur un portable.
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    volumes:
+      - ./scripts:/scripts:ro
+
+  # Base clé-valeur en mémoire
+  redis:
+    image: redis:7
+    container_name: redis-demo
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./scripts:/scripts:ro
+
+  # Base orientée graphe
+  neo4j:
+    image: neo4j:5
+    container_name: neo4j-demo
+    environment:
+      NEO4J_AUTH: none          # pas de mot de passe (usage local uniquement)
+    ports:
+      - "7474:7474"             # interface web : http://localhost:7474
+      - "7687:7687"             # protocole Bolt (cypher-shell, drivers)
+    volumes:
+      - ./scripts:/scripts:ro

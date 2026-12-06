@@ -1,0 +1,52 @@
+--- Q1 : créer le couple (mykey, myvalue)
+> SET mykey myvalue
+OK
+--- Q2 : lire la valeur
+> GET mykey
+myvalue
+--- Q3 : réécrire la même clé
+> SET mykey nouvelleValeur
+OK
+> GET mykey
+nouvelleValeur
+--- Q4 : trois couples en une commande
+> MSET k1 firstValue k2 secondValue k3 thirdValue
+OK
+--- Q5 : deux valeurs en une commande
+> MGET k1 k2
+firstValue
+secondValue
+--- Q6 : lister les clés
+> KEYS *
+k1
+k3
+k2
+mykey
+--- Q7 : supprimer k1 et k3
+> DEL k1 k3
+2
+> KEYS *
+k2
+mykey
+--- Q8 : stocker le demi-octet 1011 comme bitmap
+> SETBIT hbyte 0 1
+0
+> SETBIT hbyte 1 0
+0
+> SETBIT hbyte 2 1
+0
+> SETBIT hbyte 3 1
+0
+> BITCOUNT hbyte
+3
+> GETBIT hbyte 0
+1
+> GETBIT hbyte 1
+0
+> GETBIT hbyte 2
+1
+> GETBIT hbyte 3
+1
+> GET hbyte
+"\xb0"
+--- Q9 : quit

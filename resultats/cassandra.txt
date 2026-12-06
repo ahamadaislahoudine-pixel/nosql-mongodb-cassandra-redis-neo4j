@@ -1,0 +1,38 @@
+
+bigdata  system_auth         system_schema  system_views         
+system   system_distributed  system_traces  system_virtual_schema
+
+
+ student_id | student_city | student_fees | student_name | student_phone
+------------+--------------+--------------+--------------+---------------
+          1 |         null |         5000 |        Alice |          null
+          2 |         null |         3000 |          Bob |          null
+          3 |         null |         2000 |  Christopher |          null
+
+(3 rows)
+
+ student_name
+--------------
+          Bob
+
+(1 rows)
+
+ student_id | student_city | student_fees | student_name | student_phone
+------------+--------------+--------------+--------------+---------------
+          1 |         null |         null |        Alice |          null
+          2 |         null |         3000 |          Bob |          null
+          3 |         null |         2500 |  Christopher |          null
+
+(3 rows)
+
+ student_id | student_city | student_email | student_fees | student_name | student_phone
+------------+--------------+---------------+--------------+--------------+---------------
+          1 |         null |          null |         null |        Alice |          null
+          2 |         null |          null |         3000 |          Bob |          null
+          3 |         null |          null |         2500 |  Christopher |          null
+
+(3 rows)
+
+system       system_distributed  system_traces  system_virtual_schema
+system_auth  system_schema       system_views 
+

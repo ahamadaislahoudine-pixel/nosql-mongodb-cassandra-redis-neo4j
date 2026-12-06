@@ -1,0 +1,28 @@
+bigdata
+(:Topic)
+michael
+(:Person {name: "Michael", title: "Expert"})
+jessica
+(:Person {name: "Jessica"})
+rel
+[:LIKES]
+k
+[:KNOWS]
+labels, name
+["Topic"], NULL
+["Person"], "Michael"
+["Person"], "Jessica"
+["Person"], "Jennifer"
+["Company"], "TheBigCompany"
+p
+(:Person {name: "Michael", title: "Expert"})
+(:Person {name: "Jessica"})
+(:Person {name: "Jennifer"})
+p
+(:Person {name: "Michael", title: "Expert"})
+entreprise
+"TheBigCompany"
+type_relation
+"LIKES"
+noeuds_restants
+0
