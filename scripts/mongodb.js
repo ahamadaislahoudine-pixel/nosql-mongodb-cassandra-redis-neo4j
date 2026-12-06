@@ -53,7 +53,7 @@ try {
 } catch (e) {
   print("Insertion refusée avec le même _id : " + e.message);
 }
-// On retire les documents de test pour garder les données de l'énoncé.
+// On retire les documents de test pour garder uniquement les données du TP.
 db.firstCollection.deleteMany({ name: "Test" });
 
 // Q7. Insérer trois documents d'un coup.
@@ -66,8 +66,8 @@ printjson(db.firstCollection.insertMany([
 ]));
 
 // Q8. Renommer John en Jane.
-//     L'énoncé demande de recopier l'ObjectId à la main ; ici on le récupère
-//     avec findOne pour que le script marche à chaque exécution.
+//     L'ObjectId change à chaque exécution : plutôt que de le recopier
+//     à la main, on le récupère avec findOne.
 titre("Q8", "updateOne John -> Jane");
 const john = db.firstCollection.findOne({ name: "John" });
 print("ObjectId de John : " + john._id);
@@ -99,7 +99,7 @@ try {
 }
 
 // Q13. Vider la collection.
-//      Le corrigé utilise remove({}), qui est déprécié : on utilise deleteMany({}).
+//      deleteMany({}) remplace l'ancienne méthode remove({}), dépréciée.
 titre("Q13", "deleteMany({})");
 printjson(db.firstCollection.deleteMany({}));
 print("Documents restants : " + db.firstCollection.countDocuments());

@@ -38,7 +38,7 @@ echo "--- Q6 : lister les clés"
 r KEYS '*'
 
 echo "--- Q7 : supprimer k1 et k3"
-# Le corrigé écrit "del k1 k2", ce qui ne correspond pas à la question.
+# DEL renvoie le nombre de clés réellement supprimées (ici 2).
 r DEL k1 k3
 r KEYS '*'
 

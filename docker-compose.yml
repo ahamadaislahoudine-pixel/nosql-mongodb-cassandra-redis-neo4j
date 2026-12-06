@@ -1,6 +1,6 @@
 # Lance les 4 bases NoSQL du TP avec une seule commande :
 #     docker compose up -d
-# Les noms des conteneurs sont ceux de l'énoncé (mongo-demo, cassandra, redis-demo, neo4j-demo).
+# Conteneurs : mongo-demo, cassandra, redis-demo, neo4j-demo.
 # Le dossier ./scripts est monté en lecture seule dans chaque conteneur sous /scripts,
 # ce qui permet d'exécuter les fichiers de commandes directement à l'intérieur.
 
@@ -11,9 +11,9 @@ services:
     image: mongo:7.0
     container_name: mongo-demo
     environment:
-      # Remarque : l'énoncé utilise MONGO_ROOT_USERNAME / MONGO_ROOT_PASSWORD,
-      # mais l'image officielle ne lit que les variables MONGO_INITDB_ROOT_*.
-      # Avec les noms de l'énoncé, le compte administrateur n'est jamais créé.
+      # L'image officielle ne lit que les variables MONGO_INITDB_ROOT_* :
+      # avec un autre nom (par exemple MONGO_ROOT_USERNAME), le compte
+      # administrateur n'est pas créé et l'authentification ne sert à rien.
       MONGO_INITDB_ROOT_USERNAME: mongoadmin
       MONGO_INITDB_ROOT_PASSWORD: LikeAndSubscribe
     ports:

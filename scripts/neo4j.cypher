@@ -5,9 +5,8 @@
 //
 // Important : une variable Cypher (michael, bigdata...) n'existe que dans
 // la requête où elle est écrite. Pour relier deux noeuds déjà créés, il faut
-// d'abord les retrouver avec MATCH. Le corrigé refait un CREATE complet aux
-// questions 4 et 5, ce qui crée en réalité des copies de Michael, de Jessica
-// et du Topic. Ici on utilise MATCH pour garder un seul noeud par entité.
+// d'abord les retrouver avec MATCH. Refaire un CREATE complet du motif
+// créerait de nouveaux noeuds en double (un deuxième Michael, etc.).
 
 // On vide le graphe pour pouvoir relancer le script.
 MATCH (n) DETACH DELETE n;

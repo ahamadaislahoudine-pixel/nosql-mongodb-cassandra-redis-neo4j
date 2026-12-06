@@ -42,39 +42,34 @@ docker exec -it neo4j-demo cypher-shell     # ou http://localhost:7474
 
 **Neo4j** : création de noeuds avec labels et propriétés, relations `LIKES`, `KNOWS`, `WORKS_FOR`, requêtes `MATCH` sur labels, propriétés et types de relations, puis `DETACH DELETE`.
 
-## Réponses aux questions du TP
+## Ce que montrent les résultats
+
+Les sorties complètes sont dans `resultats/`.
 
 **MongoDB**
-- Q5 : le document de Peter n'a pas la même structure que celui de John (`_id` fixé à la main, champ `company` en plus). MongoDB l'accepte car une collection n'impose pas de schéma.
-- Q6 : oui, on peut insérer deux fois le même contenu si `_id` n'est pas fixé, chaque copie reçoit un ObjectId différent. Avec le même `_id`, l'insertion est refusée (erreur E11000, clé dupliquée).
-- Q9 : `find({skill: /.*Java.*/})` renvoie les documents dont `skill` contient "Java", comme `LIKE '%Java%'` en SQL. `/Java/` suffit, les `.*` sont inutiles.
-- Q10 : `find({age: {$lt: 26}})` renvoie les personnes de moins de 26 ans (strictement).
-- Q11 : `find({skill: /Java/, age: {$lt: 26}})` renvoie Julia seule.
+- Deux documents d'une même collection peuvent avoir des champs différents : il n'y a pas de schéma imposé.
+- Le même contenu peut être inséré deux fois, chaque copie reçoit son propre `_id`. Réutiliser un `_id` existant est refusé (erreur E11000, clé dupliquée).
+- `find({skill: /Java/})` joue le rôle de `LIKE '%Java%'` en SQL, et `{age: {$lt: 26}}` celui de `age < 26`. Combinés dans un même filtre, ils ne renvoient que Julia.
 
 **Cassandra**
-- Q7 : les colonnes non renseignées s'affichent `null`. Cassandra ne les stocke pas du tout, elles ne coûtent rien en place.
-- Q10 : `DELETE student_fees FROM ...` supprime une seule cellule, la ligne reste.
+- Les colonnes non renseignées s'affichent `null`, mais Cassandra ne les stocke pas : elles ne coûtent rien en place.
+- `DELETE student_fees FROM student WHERE ...` efface une seule cellule, la ligne reste.
+- Les requêtes filtrent sur la clé primaire : c'est elle qui décide sur quel noeud se trouve la donnée.
 
 **Redis**
-- Q3 : `SET` sur une clé existante écrase l'ancienne valeur sans avertissement.
-- Q8 : après les quatre `SETBIT`, l'octet stocké vaut `1011 0000`, soit `0xB0`, et `BITCOUNT` renvoie 3.
+- `SET` sur une clé existante écrase l'ancienne valeur sans avertissement.
+- Après `SETBIT` sur les bits 0 à 3, l'octet stocké vaut `1011 0000`, soit `0xB0`, et `BITCOUNT` renvoie 3.
 
 **Neo4j**
-- Q11 : le type de relation entre Michael et le Topic est `LIKES`.
-- Q12 : `DETACH DELETE` est nécessaire, Neo4j refuse de supprimer un noeud encore relié.
+- Le graphe final contient 5 noeuds (1 Topic, 3 Person, 1 Company) et aucun doublon.
+- `DETACH DELETE` est nécessaire : Neo4j refuse de supprimer un noeud encore relié.
 
-## Différences avec l'énoncé et le corrigé
+## Choix techniques
 
-En exécutant le TP, j'ai corrigé quelques points :
-
-1. **Variables Mongo de l'énoncé** : `MONGO_ROOT_USERNAME` n'est pas lu par l'image officielle. Le bon nom est `MONGO_INITDB_ROOT_USERNAME` (même chose pour le mot de passe). Sinon aucun compte n'est créé.
-2. **Mongo Q13** : `remove({})` est déprécié, remplacé par `deleteMany({})`.
-3. **Redis Q7** : le corrigé supprime `k1 k2` au lieu de `k1 k3`.
-4. **Neo4j Q4 et Q5** : le corrigé refait `CREATE (michael:Person {...})-[...]->(...)`, ce qui crée de nouveaux noeuds en double. Une variable Cypher ne vit que dans sa requête : il faut d'abord retrouver les noeuds avec `MATCH`, puis créer la relation.
-5. **Neo4j Q3** : j'ai donné un nom à Jessica, sinon on ne peut pas la distinguer des autres `Person` pour créer la relation `KNOWS`.
-6. **Mongo Q8** : l'ObjectId de John est récupéré avec `findOne` au lieu d'être recopié à la main, pour que le script fonctionne à chaque exécution.
-
-Tous les scripts commencent par effacer les données de l'exécution précédente : on peut les relancer autant de fois que l'on veut.
+- **Compte MongoDB** : l'image officielle ne lit que `MONGO_INITDB_ROOT_USERNAME` et `MONGO_INITDB_ROOT_PASSWORD`. Le script attend qu'une connexion authentifiée réussisse, car au premier démarrage le serveur répond avant que le compte soit créé.
+- **Méthodes MongoDB actuelles** : `deleteMany({})` plutôt que `remove({})`, dépréciée. L'ObjectId de John est récupéré avec `findOne` au lieu d'être recopié à la main.
+- **Relations Neo4j** : une variable Cypher n'existe que dans sa requête. Pour relier deux noeuds déjà créés, on les retrouve avec `MATCH` puis on crée la relation ; refaire un `CREATE` du motif entier créerait des noeuds en double. Jessica a reçu une propriété `name` pour pouvoir être retrouvée.
+- **Scripts relançables** : chaque script efface d'abord les données de l'exécution précédente.
 
 ## Quel modèle pour quel besoin
 
